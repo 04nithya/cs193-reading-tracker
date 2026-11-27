@@ -1,16 +1,15 @@
+import java.io.IOException;
+
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
+        FileStorage storage = new FileStorage("data/books.txt");
         ReadingQueue queue = new ReadingQueue();
-        queue.add(new Book("Dune", "Frank Herbert", 612, "Sci-Fi", 5));
-        queue.add(new Book("The Hobbit", "J.R.R. Tolkien", 310, "Fantasy", 3));
-
-        System.out.println("Size: " + queue.size());
-        for (Book b : queue.getAll()) {
-            System.out.println(b);
+        for (Book b : storage.load()) {
+            queue.add(b);
         }
-
-        System.out.println(queue.findByTitle("dune"));
-        System.out.println("Removed: " + queue.remove("The Hobbit"));
-        System.out.println("Size: " + queue.size());
+        IO.println("Loaded " + queue.size() + " books");
+        for (Book b : queue.getAll()) {
+            IO.println(b);
+        }
     }
-}   
+}
