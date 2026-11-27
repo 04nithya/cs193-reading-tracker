@@ -29,6 +29,6 @@ and  suggests a book based on priority, genre, length, author, etc.
 
 ## Tech Stack
 
-- Language: Java 17
+- Language: Java 25
 - Storage: Plain text file, `|`-delimited
 - Version control: Git
