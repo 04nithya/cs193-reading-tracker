@@ -27,6 +27,12 @@ public class Book {
         status = Status.TO_READ;
     }
 
+	public Book(String title, String author, int pages, String genre, int priority, LocalDate dateAdded, Status status) {
+		this(title, author, pages, genre, priority);
+		this.dateAdded = dateAdded;
+		this.status = status;
+	}		
+
     public String getTitle() {
         return title;
     }
