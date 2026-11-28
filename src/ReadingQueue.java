@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Comparator;
 
 public class ReadingQueue {
     private List<Book> books;
@@ -37,5 +38,43 @@ public class ReadingQueue {
 
     public int size() {
         return books.size();
+    }
+
+    public List<Book> sortedByPriority() {
+        List<Book> sorted = new ArrayList<>(books);
+        sorted.sort(Comparator.comparingInt(Book::getPriority));
+        return sorted;
+    }
+
+    public List<Book> sortedByDateAdded() {
+        List<Book> sorted = new ArrayList<>(books);
+        sorted.sort(Comparator.comparing(Book::getDateAdded));
+        return sorted;
+    }
+
+    public List<Book> sortedByPages() {
+        List<Book> sorted = new ArrayList<>(books);
+        sorted.sort(Comparator.comparingInt(Book::getPages));
+        return sorted;
+    }
+
+    public List<Book> filterByGenre(String genre) {
+        List<Book> result = new ArrayList<>();
+        for (Book book : books) {
+            if (book.getGenre().equalsIgnoreCase(genre)) {
+                result.add(book);
+            }
+        }
+        return result;
+    }
+
+    public List<Book> filterByStatus(Status status) {
+        List<Book> result = new ArrayList<>();
+        for (Book book : books) {
+            if (book.getStatus() == status) {
+                result.add(book);
+            }
+        }
+        return result;
     }
 }
