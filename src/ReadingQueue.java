@@ -9,8 +9,15 @@ public class ReadingQueue {
         books = new ArrayList<>();
     }
 
-    public void add(Book book) {
+    public boolean add(Book book) {
+        if (book == null) {
+            throw new IllegalArgumentException("Book cannot be null");
+        }
+        if (findByTitle(book.getTitle()) != null) {
+            return false;
+        }
         books.add(book);
+        return true;
     }
 
     public boolean remove(String title) {

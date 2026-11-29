@@ -20,9 +20,21 @@ public class Book {
         } else {
             throw new IllegalArgumentException("Book must have pages");
         }
-        this.title = title;
-        this.author = author;
-        this.genre = genre;
+        if ((title == null) || (title.equals(""))) {
+            throw new IllegalArgumentException("Enter title");
+        } else {
+            this.title = title;
+        }
+        if ((author == null) || (author.equals(""))) {
+            throw new IllegalArgumentException("Enter author");
+        } else {
+            this.author = author;
+        }
+        if ((genre == null) || (genre.equals(""))) {
+            throw new IllegalArgumentException("Enter genre");
+        } else {
+            this.genre = genre;
+        }
         dateAdded = LocalDate.now();
         status = Status.TO_READ;
     }
