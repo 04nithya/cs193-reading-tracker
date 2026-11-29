@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) throws IOException {
@@ -13,7 +14,11 @@ public class Main {
         queue.add(new Book("Emma", "Jane Austen", 474, "Classic", 2));
         queue.add(new Book("Neuromancer", "William Gibson", 271, "Sci-Fi", 1));
 
-        // Make one book "reading" so the status filter has something to show
+        // An old entry to test the age points (waiting 200 days)
+        queue.add(new Book("Old Book", "Someone", 300, "Test", 4,
+            LocalDate.now().minusDays(200), Status.TO_READ));
+
+        // Make one book "reading" so the status filter and recommender skip it
         Book hobbit = queue.findByTitle("The Hobbit");
         if (hobbit != null) {
             hobbit.setStatus(Status.READING);
@@ -21,16 +26,6 @@ public class Main {
 
         IO.println("\nBy priority (1 first):");
         for (Book b : queue.sortedByPriority()) {
-            IO.println(b);
-        }
-
-        IO.println("\nBy date added (oldest first):");
-        for (Book b : queue.sortedByDateAdded()) {
-            IO.println(b);
-        }
-
-        IO.println("\nBy pages (shortest first):");
-        for (Book b : queue.sortedByPages()) {
             IO.println(b);
         }
 
@@ -44,9 +39,19 @@ public class Main {
             IO.println(b);
         }
 
-        IO.println("\nHorror (should be empty):");
-        for (Book b : queue.filterByGenre("Horror")) {
-            IO.println(b);
+        // Recommender
+        Recommender recommender = new Recommender();
+
+        IO.println("\nScores (TO_READ books only):");
+        for (Book b : queue.filterByStatus(Status.TO_READ)) {
+            IO.println(b.getTitle() + ": " + recommender.score(b));
+        }
+
+        Book pick = recommender.recommend(queue.getAll());
+        if (pick == null) {
+            IO.println("\nNothing to recommend!");
+        } else {
+            IO.println("\nRecommended: " + pick.getTitle());
         }
     }
 }
