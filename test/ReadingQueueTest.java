@@ -129,4 +129,29 @@ public class ReadingQueueTest {
         q.add(waiting);
         assertEquals(List.of(reading), q.filterByStatus(Status.READING));
     }
+
+    @Test
+    void markFinishedSetsStatusAndRating() {
+    	ReadingQueue q = new ReadingQueue();
+    	Book dune = new Book("Dune", "Frank Herbert", 612, "Sci-Fi", 1);
+    	q.add(dune);
+    	assertTrue(q.markFinished("dune", 5));
+    	assertEquals(Status.FINISHED, dune.getStatus());
+    	assertEquals(5, dune.getRating());
+    }
+
+    @Test
+    void markFinishedMissingTitleReturnsFalse() {
+    	ReadingQueue q = new ReadingQueue();
+    	assertFalse(q.markFinished("Nothing", 3));
+    }
+
+    @Test
+    void markFinishedWithBadRatingLeavesStatusUnchanged() {
+    	ReadingQueue q = new ReadingQueue();
+    	Book dune = new Book("Dune", "Frank Herbert", 612, "Sci-Fi", 1);
+    	q.add(dune);
+    	assertThrows(IllegalArgumentException.class, () -> q.markFinished("Dune", 9));
+    	assertEquals(Status.TO_READ, dune.getStatus());
+    }
 }

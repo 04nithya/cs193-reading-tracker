@@ -111,6 +111,6 @@ public class Book {
     @Override
     public String toString() {
         return title + " by " + author + " (" + pages + " pages, " + genre + ") "
-            + "[Priority " + priority + "]";
+            + "[Priority " + priority + ", " + status + (rating > 0 ? ", rated " + rating : "") + "]";
     }
 }

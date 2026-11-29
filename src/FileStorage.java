@@ -22,7 +22,8 @@ public class FileStorage {
                 book.getGenre(),
                 String.valueOf(book.getPriority()),
                 book.getDateAdded().toString(),
-                book.getStatus().name());
+                book.getStatus().name(),
+		String.valueOf(book.getRating()));
             lines.add(line);
         }
         Files.createDirectories(path.getParent());
@@ -38,12 +39,13 @@ public class FileStorage {
         List<String> lines = Files.readAllLines(path);
         for (String line : lines) {
             String[] parts = line.split("\\|");
-            if (parts.length != 7) {
-                continue;   // skip blank or malformed lines
+            if ((parts.length != 7) && (parts.length != 8)) {
+                continue;
             }
             try {
+		int rating = (parts.length == 8) ? Integer.parseInt(parts[7]) : 0;
                 Book b = new Book(parts[0], parts[1], Integer.parseInt(parts[2]), parts[3], 
-                    Integer.parseInt(parts[4]), LocalDate.parse(parts[5]), Status.valueOf(parts[6]));
+                    Integer.parseInt(parts[4]), LocalDate.parse(parts[5]), Status.valueOf(parts[6]), rating);
                 books.add(b);
             } catch (IllegalArgumentException | DateTimeParseException e) {
                 IO.println("Skipping bad line: " + line);

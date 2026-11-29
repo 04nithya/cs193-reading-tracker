@@ -14,7 +14,7 @@ public class Main {
 
         boolean running = true;
         while (running) {
-            IO.println("\n1) Add  2) List  3) Remove  4) Recommend  5) Sort  6) Filter  7) Quit");
+            IO.println("\n1) Add  2) List  3) Remove  4) Recommend  5) Sort  6) Filter  7) Finish 8) Quit");
             String choice = IO.readln("> ");
             switch (choice) {
                 case "1" -> {
@@ -109,7 +109,20 @@ public class Main {
                         }
                     }
                 }
-                case "7" -> running = false;
+		case "7" -> {
+		    String title = IO.readln("Title of finished book: ").trim();
+                    try {
+                        int rating = Integer.parseInt(IO.readln("Rating (1-5): ").trim());
+                        if (queue.markFinished(title, rating)) {
+                            IO.println("Marked " + title + " as finished.");
+                        } else {
+                            IO.println("No book titled \"" + title + "\" found.");
+                        }
+                    } catch (IllegalArgumentException e) {
+                        IO.println("Could not finish book: " + e.getMessage());
+                    }
+                }
+                case "8" -> running = false;
                 default -> IO.println("Pick a number from the menu.");
             }
         }

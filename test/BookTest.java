@@ -55,4 +55,18 @@ public class BookTest {
         Book b = new Book("  Dune  ", "Author", 300, "Test", 3);
         assertEquals("Dune", b.getTitle());
     }
+
+    @Test
+    void setRatingAcceptsOneToFive() {
+    	Book b = new Book("A", "Author", 300, "Test", 3);
+    	b.setRating(4);
+    	assertEquals(4, b.getRating());
+    }
+
+    @Test
+    void invalidRatingThrows() {
+    	Book b = new Book("A", "Author", 300, "Test", 3);
+    	assertThrows(IllegalArgumentException.class, () -> b.setRating(0));
+    	assertThrows(IllegalArgumentException.class, () -> b.setRating(6));
+    }
 }
