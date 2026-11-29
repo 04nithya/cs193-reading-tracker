@@ -84,4 +84,14 @@ public class ReadingQueue {
         }
         return result;
     }
+
+    public boolean markFinished(String title, int rating) {
+	Book book = findByTitle(title);
+	if (book == null) {
+        	return false;
+	}	
+    	book.setRating(rating);
+    	book.setStatus(Status.FINISHED);
+    	return true;
+    }
 }

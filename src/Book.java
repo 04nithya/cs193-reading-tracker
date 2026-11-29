@@ -8,6 +8,7 @@ public class Book {
     private int priority;
     private LocalDate dateAdded;
     private Status status;
+    private  int rating;
 
     public Book(String title, String author, int pages, String genre, int priority) {
         if ((priority >= 1) && (priority <= 5)) {
@@ -48,12 +49,20 @@ public class Book {
         
         dateAdded = LocalDate.now();
         status = Status.TO_READ;
+        rating = 0;
     }
 
 	public Book(String title, String author, int pages, String genre, int priority, LocalDate dateAdded, Status status) {
 		this(title, author, pages, genre, priority);
 		this.dateAdded = dateAdded;
 		this.status = status;
+	}
+
+        public Book(String title, String author, int pages, String genre, int priority, LocalDate dateAdded, Status status, int rating) {
+                this(title, author, pages, genre, priority, dateAdded, status);
+		if (rating != 0) {
+			setRating(rating);
+		}
 	}		
 
     public String getTitle() {
@@ -84,8 +93,19 @@ public class Book {
         return status;
     }
 
+    public int getRating() {
+	return rating;
+    }
+
     public void setStatus(Status status) { 
         this.status = status; 
+    }
+
+    public void setRating(int rating) {
+	if ((rating < 1) || (rating > 5)) {
+		throw new IllegalArgumentException("Rating must be 1-5");
+	}
+	this.rating = rating;
     }
 
     @Override
