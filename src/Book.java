@@ -15,26 +15,37 @@ public class Book {
         } else {
             throw new IllegalArgumentException("Priority must be 1-5");
         }
+
+        if ((title == null) || (title.isBlank())) {
+            throw new IllegalArgumentException("Enter title");
+        } else if (title.contains("|")) {
+            throw new IllegalArgumentException("Enter valid title");
+        } else {
+            this.title = title.trim();
+        }
+
+        if ((author == null) || (author.isBlank())) {
+            throw new IllegalArgumentException("Enter author");
+        } else if (author.contains("|")) {
+            throw new IllegalArgumentException("Enter valid author");
+        } else {
+            this.author = author.trim();
+        }
+
+        if ((genre == null) || (genre.isBlank())) {
+            throw new IllegalArgumentException("Enter genre");
+        } else if (genre.contains("|")) {
+            throw new IllegalArgumentException("Enter valid genre");
+        } else {
+            this.genre = genre.trim();
+        }
+
         if (pages > 0) {
             this.pages = pages;
         } else {
-            throw new IllegalArgumentException("Book must have pages");
+            throw new IllegalArgumentException("Enter pages");
         }
-        if ((title == null) || (title.equals(""))) {
-            throw new IllegalArgumentException("Enter title");
-        } else {
-            this.title = title;
-        }
-        if ((author == null) || (author.equals(""))) {
-            throw new IllegalArgumentException("Enter author");
-        } else {
-            this.author = author;
-        }
-        if ((genre == null) || (genre.equals(""))) {
-            throw new IllegalArgumentException("Enter genre");
-        } else {
-            this.genre = genre;
-        }
+        
         dateAdded = LocalDate.now();
         status = Status.TO_READ;
     }
